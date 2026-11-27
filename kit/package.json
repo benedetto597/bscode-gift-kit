@@ -1,0 +1,19 @@
+{
+  "name": "@bscode/gift-kit",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@bscode/engine": "*",
+    "@bscode/navidad": "*",
+    "@fontsource/gloock": "^5",
+    "@fontsource/kalam": "^5",
+    "preact": "^10"
+  }
+}

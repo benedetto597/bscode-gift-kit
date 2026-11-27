@@ -1,0 +1,237 @@
+/*
+ * Navidad — Esfera de nieve. Original design for BSCode Gifts (MIT).
+ * Palette: night pine, cranberry, paper, soft gold, frost. Type: Gloock (display) + Kalam (handwriting).
+ */
+.nv-root {
+  --nv-night: #0f3b2e;
+  --nv-night-deep: #08231b;
+  --nv-cranberry: #b3263e;
+  --nv-cranberry-deep: #8e1c30;
+  --nv-paper: #f6efe3;
+  --nv-ink: #22302b;
+  --nv-gold: #c9a45c;
+  --nv-frost: #dcebea;
+  --nv-display: 'Gloock', 'Georgia', serif;
+  --nv-hand: 'Kalam', 'Segoe Print', cursive;
+
+  position: relative;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px 88px;
+  overflow: hidden;
+  color: var(--nv-frost);
+  background:
+    radial-gradient(120% 70% at 50% 0%, #1b5a45 0%, transparent 60%),
+    radial-gradient(90% 60% at 50% 110%, #0a2c22 0%, transparent 70%),
+    var(--nv-night-deep);
+  font-family: var(--nv-hand);
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.nv-root.is-preview { min-height: 100%; }
+.nv-root *, .nv-root *::before, .nv-root *::after { box-sizing: border-box; }
+
+.nv-hint, .nv-counter { margin: 0; font-size: 1.05rem; color: color-mix(in srgb, var(--nv-frost) 82%, transparent); }
+.nv-counter { font-size: 1.25rem; color: var(--nv-frost); }
+
+.nv-btn {
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--nv-cranberry);
+  color: #fff8f2;
+  font: 600 1.05rem/1 var(--nv-hand);
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--nv-cranberry-deep);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.nv-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--nv-cranberry-deep); }
+.nv-btn-quiet { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.nv-btn-quiet:active { box-shadow: inset 0 0 0 2px currentColor; }
+.nv-root :focus-visible { outline: 3px solid var(--nv-gold); outline-offset: 4px; }
+
+/* ── Stage 1: snow globe ───────────────────────────── */
+.nv-globe-stage { display: grid; justify-items: center; gap: 28px; }
+.nv-globe {
+  display: grid;
+  justify-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 50% 50% 16px 16px;
+}
+.nv-globe-glass {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(72vw, 300px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 62% 16% at 50% 100%, #f3f7f6 0 70%, transparent 72%),
+    radial-gradient(ellipse 40% 10% at 30% 94%, #e4efec 0 70%, transparent 72%),
+    radial-gradient(circle at 50% 50%, #2b6f56 0%, #12402f 70%);
+  box-shadow:
+    inset 0 -18px 40px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 3px rgba(220, 235, 234, 0.35),
+    0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  animation: nv-sway 5s ease-in-out infinite;
+}
+.nv-globe-snow { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nv-globe-to {
+  position: relative;
+  max-width: 80%;
+  font: 400 clamp(2rem, 9vw, 2.75rem)/1.05 var(--nv-display);
+  color: var(--nv-paper);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  overflow-wrap: anywhere;
+}
+.nv-globe-shine {
+  position: absolute;
+  top: 9%;
+  left: 16%;
+  width: 34%;
+  height: 22%;
+  border-radius: 50%;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.55), transparent 70%);
+  transform: rotate(-24deg);
+}
+.nv-globe-base {
+  width: min(58vw, 236px);
+  height: 46px;
+  margin-top: -14px;
+  border-radius: 10px 10px 18px 18px;
+  background: linear-gradient(180deg, #d8b770, var(--nv-gold) 40%, #8a6a32);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.6);
+}
+@keyframes nv-sway { 50% { transform: rotate(1.6deg) translateY(-3px); } }
+
+/* ── Stage 2: tree ─────────────────────────────────── */
+.nv-tree-stage { display: grid; justify-items: center; gap: 14px; width: 100%; }
+.nv-tree { position: relative; width: min(88vw, 360px); aspect-ratio: 3 / 4; }
+.nv-tree-art { width: 100%; height: 100%; display: block; }
+.nv-star {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform: translate(-50%, -30%);
+  border-radius: 50%;
+}
+.nv-star-art { width: 100%; height: 100%; transition: filter 600ms ease; }
+.nv-star-art.is-lit { filter: drop-shadow(0 0 10px #f3d68e) drop-shadow(0 0 26px rgba(243, 214, 142, 0.7)); }
+.nv-star.is-ready { cursor: pointer; animation: nv-pulse 1.6s ease-in-out infinite; }
+@keyframes nv-pulse { 50% { transform: translate(-50%, -30%) scale(1.12); } }
+
+.nv-ornament {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.75) 0 8%, transparent 26%), var(--nv-ornament);
+  box-shadow: inset -5px -7px 12px rgba(0, 0, 0, 0.28), 0 6px 10px -4px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: transform 160ms ease, opacity 300ms ease;
+}
+.nv-ornament:active { transform: translate(-50%, -50%) scale(0.92); }
+.nv-ornament.is-opened { opacity: 0.55; }
+.nv-ornament-cap {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 12px;
+  height: 8px;
+  border-radius: 3px 3px 1px 1px;
+  background: var(--nv-gold);
+  transform: translateX(-50%);
+}
+
+/* ── Memory: polaroid ──────────────────────────────── */
+.nv-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(4, 20, 15, 0.72);
+  backdrop-filter: blur(3px);
+}
+.nv-polaroid {
+  width: min(86vw, 340px);
+  padding: 14px 14px 18px;
+  background: var(--nv-paper);
+  color: var(--nv-ink);
+  border-radius: 4px;
+  box-shadow: 0 30px 60px -18px rgba(0, 0, 0, 0.7);
+  transform: rotate(-2.2deg);
+  animation: nv-drop 360ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.nv-polaroid-photo { aspect-ratio: 1; background: #d9d2c4; overflow: hidden; }
+.nv-polaroid-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nv-polaroid-caption { margin: 14px 4px 16px; font-size: 1.3rem; line-height: 1.3; overflow-wrap: anywhere; }
+.nv-polaroid-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.nv-polaroid .nv-btn-quiet { color: var(--nv-ink); }
+@keyframes nv-drop { from { transform: translateY(24px) rotate(4deg); opacity: 0; } }
+
+/* ── Stage 3: letter ───────────────────────────────── */
+.nv-letter-stage { display: grid; justify-items: center; gap: 24px; width: 100%; }
+.nv-letter {
+  width: min(92vw, 440px);
+  padding: 28px 24px 26px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 31px, rgba(34, 48, 43, 0.09) 31px 32px),
+    var(--nv-paper);
+  color: var(--nv-ink);
+  text-align: left;
+  border-radius: 6px;
+  box-shadow: 0 26px 50px -20px rgba(0, 0, 0, 0.65);
+  animation: nv-unfold 700ms ease-out;
+}
+.nv-letter-to { margin: 0 0 12px; font: 400 2rem/1.1 var(--nv-display); color: var(--nv-cranberry-deep); }
+.nv-letter-body { margin: 0; font-size: 1.2rem; line-height: 32px; white-space: pre-line; overflow-wrap: anywhere; }
+.nv-letter-sign { margin: 18px 0 0; text-align: right; font-size: 1.25rem; }
+@keyframes nv-unfold { from { transform: scaleY(0.6) translateY(-20px); opacity: 0; } }
+
+/* ── Stage 4: finale ───────────────────────────────── */
+.nv-finale-stage { display: grid; justify-items: center; gap: 16px; max-width: 420px; }
+.nv-finale-title { margin: 0; font: 400 clamp(2.6rem, 12vw, 3.6rem)/1 var(--nv-display); color: var(--nv-paper); }
+.nv-finale-sub { margin: 0 0 8px; font-size: 1.2rem; }
+
+/* ── Chrome: music + watermark ─────────────────────── */
+.nv-music { position: absolute; top: 14px; right: 14px; z-index: 5; }
+.nv-watermark {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(246, 239, 227, 0.94);
+  color: var(--nv-ink);
+  font: 1rem/1 var(--nv-hand);
+  text-decoration: none;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.nv-watermark strong { color: var(--nv-cranberry); }
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-root *, .nv-root *::before, .nv-root *::after { animation: none !important; transition: none !important; }
+}

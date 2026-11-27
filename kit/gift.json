@@ -1,0 +1,13 @@
+{
+  "templateId": "navidad",
+  "locale": "es",
+  "to": "Ana",
+  "from": "Edgar",
+  "memories": [
+    { "photoId": "posada.svg", "caption": "Nuestra primera posada juntos" },
+    { "photoId": "nacatamales.svg", "caption": "La noche de los nacatamales" },
+    { "photoId": "polvora.svg", "caption": "Cuando salimos a ver la pólvora" }
+  ],
+  "letter": "Este año tuvo días buenos, días largos y muchos momentos contigo que no cambiaría por nada. Guardé algunos aquí para que los vuelvas a ver cuando quieras. Feliz Navidad.",
+  "music": null
+}
